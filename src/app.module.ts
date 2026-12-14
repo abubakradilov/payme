@@ -1,7 +1,11 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
+import { AuthenticationModule } from '@nestjs/authentication';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthModule } from './auth/auth.module.js';
+import { jwtSecret } from './auth/jwt-secret.js';
+import './auth/authentication.types.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -15,6 +19,14 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'payme',
     }),
+    // Global guard: hamma route token talab qiladi, ochiqlari @Public() bilan.
+    AuthenticationModule.forRootAsync({
+      useFactory: () => ({
+        accessToken: { key: jwtSecret(), ttl: '1d' },
+        refreshToken: false,
+      }),
+    }),
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
