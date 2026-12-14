@@ -3,6 +3,8 @@ import { createObserveModule } from '@nestjs/observe';
 import { AuthenticationModule } from '@nestjs/authentication';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthModule } from './auth/auth.module.js';
+import { jwtSecret } from './auth/jwt-secret.js';
 import { QrScannerModule } from './qr-scanner/qr-scanner.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
